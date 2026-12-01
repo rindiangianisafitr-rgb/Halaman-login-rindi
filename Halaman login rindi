@@ -1,0 +1,253 @@
+[30/11, 15.06] athea: erlangga
+[30/11, 15.09] athea: <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rindi Angiani.S | Teletubbies World</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', sans-serif;
+  background:
+    radial-gradient(circle at 10% 15%, #fff5a8 0 5%, transparent 6%),
+    radial-gradient(circle at 90% 80%, #f7c5e5 0 7%, transparent 8%),
+    linear-gradient(135deg, #c9f5b5, #e5d2ff, #fff0b5);
+  min-height: 100vh;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.page.active {
+  display: flex;
+}
+
+.container {
+  background: rgba(255,255,255,0.93);
+  width: 100%;
+  max-width: 390px;
+  padding: 35px 25px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 12px 35px #77639b40;
+  position: relative;
+  border: 3px solid white;
+}
+
+h1 {
+  color: #9466c4;
+  font-size: 27px;
+}
+
+p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.decor {
+  font-size: 42px;
+  margin: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  border: 2px solid #d8c4f6;
+  border-radius: 15px;
+  outline: none;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: #a779db;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#b28ae8,#e6a5d4);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: auto;
+  padding: 5px 12px;
+  margin: 0;
+  background: #f5d9e9;
+  color: #9d5c8d;
+  font-size: 25px;
+}
+
+.message {
+  color: #a45b9c;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.small-text {
+  font-size: 12px;
+  color: #ad91ca;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN UTAMA -->
+<section id="home" class="page active">
+  <div class="container">
+
+    <div class="decor">🌈 ☁️ 🌼</div>
+
+    <p class="small-text">WELCOME TO</p>
+
+    <h1>RINDI'S LITTLE WORLD</h1>
+
+    <p>Hai Rindi Angiani.S! ♡</p>
+
+    <div class="decor">💜 💚 💛 ❤️</div>
+
+    <p>A magical world full of happiness is waiting for you!</p>
+
+    <button onclick="showLogin()">
+      OPEN MY PAGE ♡
+    </button>
+
+  </div>
+</section>
+
+<!-- HALAMAN LOGIN -->
+<section id="login" class="page">
+  <div class="container">
+
+    <button class="close" onclick="showHome()">×</button>
+
+    <div class="decor">🌈 🧸 🌷</div>
+
+    <h1>HELLO, RINDI!</h1>
+
+    <p>Welcome to Teletubbies Land ♡</p>
+
+    <form onsubmit="checkLogin(event)">
+
+      <input
+        type="text"
+        id="username"
+        placeholder="Enter Username"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter Password"
+        required
+      >
+
+      <button type="submit">
+        KIRIM ♡
+      </button>
+
+    </form>
+
+    <div class="message">
+      Only Rindi can enter here!
+    </div>
+
+    <div class="decor">💜 💚 💛 ❤️</div>
+
+  </div>
+</section>
+
+<!-- HALAMAN BERHASIL -->
+<section id="success" class="page">
+  <div class="container">
+
+    <div class="decor">🌈 🎀 🌷</div>
+
+    <p class="small-text">CONGRATULATIONS</p>
+
+    <h1>WELCOME, RINDI!</h1>
+
+    <p>Yay! Kamu berhasil masuk!</p>
+
+    <div class="decor">💜 💚 💛 ❤️</div>
+
+    <p>This little world is made just for you ♡</p>
+
+  </div>
+</section>
+
+<script>
+
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(pageId).classList.add('active');
+}
+
+function showHome() {
+  showPage('home');
+
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+}
+
+function showLogin() {
+  showPage('login');
+}
+
+function checkLogin(event) {
+  event.preventDefault();
+
+  const username =
+    document.getElementById('username').value;
+
+  const password =
+    document.getElementById('password').value;
+
+  if (
+    username === 'Rindi' &&
+    password === '231008'
+  ) {
+    showPage('success');
+  } else {
+    alert('Username atau password salah! ♡');
+    showHome();
+  }
+}
+
+</script>
+
+</body>
+</html>
